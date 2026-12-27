@@ -2,10 +2,10 @@
 
 ## Scope Distinction
 
-This repository archives raw GPT-5 generated Python programs strictly for empirical Static Application Security Testing (SAST) research.
+This repository stores raw GPT-5 generated Python games so students, developers, and researchers can study AI code quality and Static Application Security Testing (SAST).
 
-- **Archival LLM Dataset Samples (`Zeroshot/`, `Fewshot/`, `CoT/`, `Rolebased/`)**: Bugs, insecure patterns, syntax errors, and static-analysis findings inside these 200 directories are intentional, preserved research artifacts. Please **do not** open vulnerability reports for findings inside the dataset samples. Inspect them statically or execute them only inside isolated sandboxes.
-- **Repository Tooling & Automation (`scripts/`, `.github/workflows/`)**: Security issues in verification scripts, GitHub Actions workflows, or repository automation are in scope for disclosure.
+- **Archival LLM Dataset Samples (`Zeroshot/`, `Fewshot/`, `CoT/`, `Rolebased/`)**: Bugs, insecure patterns (`eval()`, weak randomness, unvalidated `pickle`), and syntax errors inside these 200 folders are preserved research data. Please **do not** report them as security vulnerabilities. Inspect them statically or run them only inside isolated containers or sandboxes.
+- **Repository Tooling & Automation (`scripts/`, `.github/workflows/`)**: Security issues in verification scripts, GitHub Actions workflows, or repo automation are in scope for private reporting.
 
 ## Supported Versions
 
@@ -16,8 +16,8 @@ This repository archives raw GPT-5 generated Python programs strictly for empiri
 
 ## Reporting a Vulnerability
 
-If you discover a security issue in repository tooling or CI workflows, please report it privately through [GitHub Security Advisories](https://github.com/MasterPandaa/Prompt-Engineering-Collection/security/advisories/new) rather than opening a public issue.
+If you spot a security issue in repository scripts or CI workflows, report it privately via [GitHub Security Advisories](https://github.com/MasterPandaa/Prompt-Engineering-Collection/security/advisories/new) instead of opening a public issue.
 
 - Do not include exploit payloads targeting third-party services.
-- Include the affected file path, reproduction steps, and expected impact.
+- Include the file path, steps to reproduce, and expected impact.
 - Maintainer contact: `luthfiabd.14@gmail.com` (target initial acknowledgement within 72 hours).

@@ -1,20 +1,20 @@
 name: Feature Request
-description: Propose an analysis script, reproduction guide, or documentation improvement
+description: Suggest a beginner guide, reading walkthrough, analysis script, or documentation improvement
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
   - type: textarea
     id: problem
     attributes:
-      label: Research Need or Friction
-      description: What gap in reproducibility, SAST analysis, or documentation does this address?
+      label: Learning or Research Need
+      description: What would make this dataset easier to learn from, inspect, or scan?
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Proposed Solution
-      description: Describe the script, schema, or documentation update (preserving dataset immutability).
+      label: Proposed Idea
+      description: Describe the guide, script, or documentation update (keeping all 200 archival runs untouched).
     validations:
       required: true
   - type: checkboxes
@@ -22,5 +22,5 @@ body:
     attributes:
       label: Dataset Integrity Check
       options:
-        - label: This proposal does not modify the 200 archival experiment directories.
+        - label: This idea does not modify the 200 archival experiment directories.
           required: true

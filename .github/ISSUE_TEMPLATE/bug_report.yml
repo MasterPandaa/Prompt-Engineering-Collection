@@ -1,12 +1,12 @@
 name: Bug Report
-description: Report an issue in verification scripts, CI workflows, documentation, or dataset integrity checks
+description: Report a problem in documentation, links, verification scripts, or CI workflows
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Note: Security findings or syntax errors *inside* the 200 archival LLM-generated experiment directories are preserved intentionally for research and should not be reported as bugs.
+        Heads up: bugs, insecure patterns, or syntax errors *inside* the 200 archival game folders (`Zeroshot/`, `Fewshot/`, `CoT/`, `Rolebased/`) are kept intentionally as research data. Please do not report them as repo bugs.
   - type: dropdown
     id: area
     attributes:
@@ -22,7 +22,7 @@ body:
     id: description
     attributes:
       label: Description
-      description: Clearly describe what went wrong and what you expected to happen.
+      description: Briefly describe what went wrong and what you expected to see.
     validations:
       required: true
   - type: textarea
@@ -36,4 +36,4 @@ body:
     id: env
     attributes:
       label: Python / OS Environment
-      placeholder: e.g., Python 3.12, Ubuntu 24.04
+      placeholder: e.g., Python 3.12, Windows 11 or Ubuntu 24.04

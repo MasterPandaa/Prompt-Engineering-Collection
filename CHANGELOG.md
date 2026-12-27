@@ -1,17 +1,37 @@
 # Changelog
 
-All notable changes to **Prompt-Engineering-Collection** are documented in this file. The project follows [Semantic Versioning](https://semver.org/) for tooling, documentation, and release packaging while preserving the 200 published dataset directories unchanged.
+All notable changes to **Prompt-Engineering-Collection** are documented in this file. The project follows [Semantic Versioning](https://semver.org/) for tooling, documentation, and governance while keeping the 200 published dataset directories frozen.
 
 ```mermaid
 flowchart LR
     c1["Nov 2025<br/>200-Run SAST Corpus"]
     --> c2["v1.0.0 (Dec 2026)<br/>CI & Community Health"]
-    --> c3["v1.1.0 (Latest)<br/>Pure 200-Run Corpus"]
+    --> c3["v1.1.0<br/>Pure 200-Run Corpus"]
+    --> c4["v1.2.0 (Latest)<br/>Learner-Friendly Docs"]
 
     classDef default fill:#161b22,stroke:#30363d,stroke-width:1px,color:#e6edf3;
     classDef latest fill:#0f2922,stroke:#10b981,stroke-width:1.5px,color:#e6edf3;
-    class c3 latest;
+    class c4 latest;
 ```
+
+## [v1.2.0] - 2026-12-28
+
+### Highlights
+
+Reframed documentation, issue templates, and repository metadata so students, junior developers, junior AI learners, and everyday LLM users can understand and compare the 200 GPT-5 experiments in under a minute.
+
+### Added & Optimized
+
+- **Learner-Focused `README.md`**: Added a top-level Prompt Strategy Cheat Sheet, 30-second side-by-side Pong links, a plain-English SAST primer, and a 5-segment audience table covering students, junior developers, junior AI learners, everyday LLM users, and researchers.
+- **Anti-Slop Copy Pass (`README.md`)**: Removed stiff nominalizations and cross-section repetition while preserving all 200-run metrics, Table 2/3 counts, BibTeX metadata, and honest study limits verbatim.
+- **Onboarding Governance (`CONTRIBUTING.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/`)**: Clarified beginner-safe contribution paths, sandbox warnings, and Discussions Q&A routing while keeping strict dataset immutability rules.
+- **Discovery Metadata**: Updated GitHub About description to lead with the "Act as a Senior Dev" hook and expanded topics to 20 search-friendly tags for learners and developers.
+
+### Fixed & Cleaned
+
+- **Maintainer Portfolio Link (`README.md`)**: Replaced outdated Railway URL with the canonical Vercel site (`https://luthfiabdl.vercel.app/`).
+
+---
 
 ## [v1.1.0] - 2026-12-27
 
