@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose an analysis script, reproduction guide, or documentation improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Research Need or Friction
+      description: What gap in reproducibility, SAST analysis, or documentation does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the script, schema, or documentation update (preserving dataset immutability).
+    validations:
+      required: true
+  - type: checkboxes
+    id: immutability
+    attributes:
+      label: Dataset Integrity Check
+      options:
+        - label: This proposal does not modify the 218 archival experiment directories.
+          required: true

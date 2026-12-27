@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report an issue in verification scripts, CI workflows, documentation, or dataset integrity checks
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Note: Security findings or syntax errors *inside* the 218 archival LLM-generated experiment directories are preserved intentionally for research and should not be reported as bugs.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Documentation (`README.md`, `CHANGELOG.md`, etc.)
+        - Verification script (`scripts/verify_dataset.py`)
+        - GitHub Actions workflow (`.github/workflows/`)
+        - Repository metadata / links
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clearly describe what went wrong and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce & Command Output
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Python / OS Environment
+      placeholder: e.g., Python 3.12, Ubuntu 24.04

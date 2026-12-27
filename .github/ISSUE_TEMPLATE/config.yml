@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions (Research Q&A)
+    url: https://github.com/MasterPandaa/Prompt-Engineering-Collection/discussions
+    about: Ask questions about prompting methodology, SAST replication, or citing the dataset.
