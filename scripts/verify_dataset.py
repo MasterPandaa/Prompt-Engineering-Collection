@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Deterministic integrity verifier for Prompt-Engineering-Collection.
 
-Stdlib-only (Python 3.10+). Scans strictly the five archival dataset roots so
-utility scripts in scripts/ never inflate the published dataset Python count.
-Exits 0 when every check passes and 1 on any violation.
+Stdlib-only (Python 3.10+). Scans strictly the four published study strategy
+roots (Zeroshot, Fewshot, CoT, Rolebased) so utility scripts in scripts/ never
+inflate the dataset Python count. Exits 0 when every check passes and 1 on any
+violation.
 """
 
 from __future__ import annotations
@@ -20,25 +21,17 @@ ROOT = Path(__file__).resolve().parent.parent
 
 STRATEGY_GROUPS = ("Zeroshot", "Fewshot", "CoT", "Rolebased")
 EXPECTED_SERIES = ("Series-1", "Series-2", "Series-3", "Series-4", "Series-5")
-EXPECTED_GAMES = {
-    "Chess": 6,
-    "Pacman": 3,
-    "Pong": 3,
-    "Snake": 3,
-    "Tetris": 3,
-}
-DATASET_ROOTS = STRATEGY_GROUPS + ("Game-Experiments",)
+DATASET_ROOTS = STRATEGY_GROUPS
+EXCLUDED_ROOTS = ("Game-Experiments",)
 
-EXPECTED_TOTAL_EXPERIMENTS = 218
-EXPECTED_PY_COUNT = 223
-EXPECTED_VALID_AST = 221
+EXPECTED_TOTAL_EXPERIMENTS = 200
+EXPECTED_PY_COUNT = 207
+EXPECTED_VALID_AST = 205
 EXPECTED_SYNTAX_SPECIMENS = {
     "Fewshot/Series-4/Fewshot3/tetris.py",
     "Zeroshot/Series-1/Zeroshot4/main.py",
 }
 EXPECTED_EMPTY_DIRS = {
-    "Game-Experiments/Chess/zero-chess-3",
-    "Game-Experiments/Pacman/zero-pacman-1",
     "Zeroshot/Series-3/Zeroshot5",
 }
 EXPECTED_DEEPSOURCE_TOML = 199
@@ -109,6 +102,11 @@ def read_png_dimensions(path: Path) -> tuple[int, int]:
 def verify_all() -> dict:
     errors: list[str] = []
 
+    # 0. Excluded auxiliary directories must not exist
+    for excluded in EXCLUDED_ROOTS:
+        if (ROOT / excluded).exists():
+            errors.append(f"Excluded auxiliary directory must not exist: {excluded}")
+
     # 1. Dataset topology
     topology: dict[str, int] = {}
     experiment_dirs: list[Path] = []
@@ -129,25 +127,6 @@ def verify_all() -> dict:
             experiment_dirs.extend(exps)
             count += len(exps)
         topology[group] = count
-
-    game_root = ROOT / "Game-Experiments"
-    game_count = 0
-    if not game_root.is_dir():
-        errors.append("Missing directory: Game-Experiments")
-    else:
-        for game, expected in EXPECTED_GAMES.items():
-            gp = game_root / game
-            if not gp.is_dir():
-                errors.append(f"Missing game directory: Game-Experiments/{game}")
-                continue
-            exps = sorted(d for d in gp.iterdir() if d.is_dir())
-            if len(exps) != expected:
-                errors.append(
-                    f"Expected {expected} experiments in Game-Experiments/{game}, found {len(exps)}"
-                )
-            experiment_dirs.extend(exps)
-            game_count += len(exps)
-    topology["Game-Experiments"] = game_count
 
     total_experiments = sum(topology.values())
     if total_experiments != EXPECTED_TOTAL_EXPERIMENTS:
@@ -308,7 +287,7 @@ def main() -> int:
             f"  {'AST Validity':<20} {report['valid_ast']:>3} valid / "
             f"{len(report['syntax_specimens'])} archival syntax specimens"
         )
-        print(f"  {'Empty Run Dirs':<20} {len(report['empty_dirs']):>3} archival directories")
+        print(f"  {'Empty Run Dirs':<20} {len(report['empty_dirs']):>3} archival directory")
         print(f"  {'.deepsource.toml':<20} {report['deepsource_toml']:>3}")
         print(f"  {'requirements.txt':<20} {report['requirements_txt']:>3}")
         b = report["banner"]

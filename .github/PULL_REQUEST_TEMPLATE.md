@@ -10,7 +10,7 @@ Describe what changed and why.
 
 ## Verification Checklist
 
-- [ ] Archival dataset files (`Zeroshot/`, `Fewshot/`, `CoT/`, `Rolebased/`, `Game-Experiments/`) were **not** modified.
+- [ ] Archival dataset files (`Zeroshot/`, `Fewshot/`, `CoT/`, `Rolebased/`) were **not** modified.
 - [ ] `python3 scripts/verify_dataset.py` exited with code `0`.
 - [ ] No stray artifacts (`__pycache__/`, `*.pyc`, `sast-report.json`, secrets) are included.
 

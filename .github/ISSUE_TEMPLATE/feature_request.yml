@@ -22,5 +22,5 @@ body:
     attributes:
       label: Dataset Integrity Check
       options:
-        - label: This proposal does not modify the 218 archival experiment directories.
+        - label: This proposal does not modify the 200 archival experiment directories.
           required: true

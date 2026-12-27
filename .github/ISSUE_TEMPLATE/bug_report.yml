@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Note: Security findings or syntax errors *inside* the 218 archival LLM-generated experiment directories are preserved intentionally for research and should not be reported as bugs.
+        Note: Security findings or syntax errors *inside* the 200 archival LLM-generated experiment directories are preserved intentionally for research and should not be reported as bugs.
   - type: dropdown
     id: area
     attributes:

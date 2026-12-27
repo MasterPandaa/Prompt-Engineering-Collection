@@ -4,15 +4,15 @@ Thank you for helping improve the reproducibility and tooling around **Prompt-En
 
 ## Dataset Immutability Rule
 
-All 218 experiment directories across `Zeroshot/`, `Fewshot/`, `CoT/`, `Rolebased/`, and `Game-Experiments/` are an immutable archival snapshot linked to the published study in *SISTEMASI: Jurnal Sistem Informasi*, Vol. 15 No. 5 (2026), DOI `10.32520/stmsi.v15i5.6395`.
+All 200 experiment directories across `Zeroshot/`, `Fewshot/`, `CoT/`, and `Rolebased/` are an immutable archival snapshot linked to the published study *SAST Implementation for Evaluating LLM-Generated Code Quality using Prompt Engineering* (Abdillah & Hardiani, *SISTEMASI: Jurnal Sistem Informasi*, Vol. 15 No. 5, pp. 1873–1885, May 2026, DOI `10.32520/stmsi.v15i5.6395`).
 
-- **Do not edit, reformat, or fix** any of the 223 archival `.py` files, including the 2 raw LLM syntax-error specimens (`Zeroshot/Series-1/Zeroshot4/main.py` and `Fewshot/Series-4/Fewshot3/tetris.py`).
-- **Do not populate or delete** the 3 archival empty-run directories (`Zeroshot/Series-3/Zeroshot5`, `Game-Experiments/Chess/zero-chess-3`, `Game-Experiments/Pacman/zero-pacman-1`).
-- Altering dataset contents invalidates comparability with the published empirical findings.
+- **Do not edit, reformat, or fix** any of the 207 archival `.py` files, including the 2 raw GPT-5 syntax-error specimens (`Zeroshot/Series-1/Zeroshot4/main.py` and `Fewshot/Series-4/Fewshot3/tetris.py`).
+- **Do not populate or delete** the 1 archival empty-run directory (`Zeroshot/Series-3/Zeroshot5`).
+- Altering dataset contents invalidates comparability with the published DeepSource findings (6,932 issues).
 
 ## Welcome Contributions
 
-- Reproducible SAST evaluation harnesses or parser scripts (for Bandit, Semgrep, Ruff, or DeepSource).
+- Reproducible cross-tool SAST evaluation harnesses or parser scripts (for Bandit, Semgrep, SonarQube, or Ruff).
 - Documentation clarifications, citation metadata fixes, and academic replication guides.
 - Improvements to `scripts/verify_dataset.py` or `.github/workflows/verify-dataset.yml`.
 
